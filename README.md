@@ -68,7 +68,7 @@ Playwright/
 ### 1. Clonar o repositório
 
 ```bash
-git clone [URL_DO_REPOSITORIO]
+git clone https://github.com/WagnoRaphael/swag-labs-playwright-tests.git
 cd Playwright
 ```
 
