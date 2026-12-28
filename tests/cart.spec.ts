@@ -11,7 +11,7 @@ test('BUG-001: carrinho não deve passar para outro usuário', async ({ page }) 
     await expect(page).toHaveURL(/inventory\.html/);
   };
 
-  await page.goto('https://www.saucedemo.com/');
+  await page.goto('/');
   await login('standard_user');
   await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
   await page.locator('#react-burger-menu-btn').click();
@@ -20,6 +20,6 @@ test('BUG-001: carrinho não deve passar para outro usuário', async ({ page }) 
   await login('problem_user');
   await page.locator('[data-test="shopping-cart-link"]').click();
   await expect(page).toHaveURL(/cart\.html/);
-  //O ERRO DEVE ACONTECER AQUI SE O CORRINHO DO NOVO USUARIO ESTIVER COM ITENS E NAO VAZIO
+  //O ERRO DEVE ACONTECER AQUI SE O CARRINHO DO NOVO USUARIO ESTIVER COM ITENS E NAO VAZIO
   await expect(page.locator('[data-test="inventory-item"]')).toHaveCount(0);
 });

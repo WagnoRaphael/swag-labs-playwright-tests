@@ -4,7 +4,7 @@
 
 Este projeto contém testes automatizados de ponta a ponta (E2E) para a aplicação [Swag Labs](https://www.saucedemo.com/), uma plataforma demonstrativa de comércio eletrônico utilizada para práticas de testes de software.
 
-O objetivo é validar diferentes cenários de autenticação por meio de testes automatizados e testes manuais, identificando comportamentos inesperados e documentando possíveis defeitos.
+O objetivo é validar diferentes cenários de autenticação e de carrinho de compras por meio de testes automatizados e testes manuais, identificando comportamentos inesperados e documentando possíveis defeitos.
 
 Este projeto faz parte da minha jornada de desenvolvimento profissional em Quality Assurance (QA) e Automação de Testes.
 
@@ -29,6 +29,12 @@ Este projeto faz parte da minha jornada de desenvolvimento profissional em Quali
 | TC-006 | Login com usuário bloqueado | Exibição de mensagem de bloqueio |
 | TC-007 | Login com campos vazios | Exibição de mensagem solicitando o preenchimento do usuário |
 
+### Testes de Carrinho
+
+| ID | Cenário de Teste | Resultado Esperado |
+|---|---|---|
+| TC-008 | Trocar de usuário com item no carrinho ([BUG-001](bug-reports/BUG-001.md)) | Carrinho do segundo usuário vazio (falha conhecida) |
+
 ## Conceitos de Testes Aplicados
 
 - **Teste Positivo:** Validação de acesso utilizando credenciais válidas.
@@ -49,14 +55,19 @@ Os detalhes do defeito, incluindo passos para reprodução, resultado esperado, 
 
 ## Estrutura do Projeto
 
+## Estrutura do Projeto
+
 ```text
-Playwright/
+swag-labs-playwright-tests/
 ├── .github/
 │   └── workflows/
 │       └── playwright.yml
 ├── bug-reports/
+│   ├── Report-Bugs-IMG/
+│   ├── Report-Context/
 │   └── BUG-001.md
 ├── tests/
+│   ├── cart.spec.ts
 │   └── login.spec.ts
 ├── .gitignore
 ├── package.json
@@ -107,11 +118,10 @@ npx playwright show-report
 
 ## Melhorias Futuras
 
-- Ampliar a cobertura dos testes de login.
-- Desenvolver testes automatizados para o carrinho de compras.
-- Investigar o isolamento de dados entre diferentes usuários.
+- Aplicar o padrão Page Object Model.
+- Automatizar o fluxo completo de compra.
+- Ampliar os testes do carrinho (adicionar e remover produtos).
 - Desenvolver cenários de testes de API.
-- Aprimorar a arquitetura dos testes utilizando recursos do TypeScript.
 - Expandir a integração com GitHub Actions (CI/CD).
 
 ## Autor
