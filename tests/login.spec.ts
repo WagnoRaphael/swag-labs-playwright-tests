@@ -1,6 +1,9 @@
 import { test, expect } from "@playwright/test";
 
 test.describe('Testes de Login - Swag Labs', () => {
+  test.beforeEach(async ({ page }) => { 
+  await page.goto('/');
+});
   const users:string[] = [
     "standard_user",
     "problem_user",
@@ -10,10 +13,9 @@ test.describe('Testes de Login - Swag Labs', () => {
 
   const sharedPassword:string = "secret_sauce";
 
-// 1. Successful login with multiple valid users
+// 1. Successful login with multiple valid users(Login com sucesso em multiplos usuarios)
   for (const username of users) {
     test(`Deve realizar login com sucesso usando o usuário: ${username}`, async ({ page }) => {
-      await page.goto("https://www.saucedemo.com/");
 
       await page.locator('[data-test="username"]').fill(username);
       await page.locator('[data-test="password"]').fill(sharedPassword);
@@ -23,9 +25,8 @@ test.describe('Testes de Login - Swag Labs', () => {
     });
   } 
 
-// 2. Error message validation with incorrect password
+// 2. Error message validation with incorrect password(validaçao de mensagem de erro  com senha incorreta)
   test('Deve exibir mensagem de erro ao inserir senha incorreta', async ({ page }) => {
-    await page.goto("https://www.saucedemo.com/");
 
     await page.locator('[data-test="username"]').fill('standard_user');
     await page.locator('[data-test="password"]').fill('senha_errada');
@@ -36,9 +37,8 @@ test.describe('Testes de Login - Swag Labs', () => {
     await expect(errorMessage).toContainText('Username and password do not match any user in this service');
   });
 
-// 3. Locked user validation
+// 3. Locked user validation(Validaçao de bloqueamento de usuarios blaqueados)
   test('Deve exibir mensagem de bloqueio para usuário bloqueado', async ({ page }) => {
-    await page.goto("https://www.saucedemo.com/");
 
     await page.locator('[data-test="username"]').fill('locked_out_user');
     await page.locator('[data-test="password"]').fill(sharedPassword);
@@ -49,15 +49,14 @@ test.describe('Testes de Login - Swag Labs', () => {
     await expect(blockMessage).toContainText('Epic sadface: Sorry, this user has been locked out.');
   });
 
-// 4. Empty fields validation
+// 4. Empty fields validation(validaçao de tentativa de login com campos obrigatorios vazios)
   test('Deve exibir mensagens de erros ao tentar login com os campos vazios', async({page})=>{
-    await page.goto("https://www.saucedemo.com/");
 
     await page.locator('[data-test="login-button"]').click();
-    const voidMenssage = page.locator('[data-test="error"]');
+    const emptyFieldsError = page.locator('[data-test="error"]');
     
-    await expect(voidMenssage).toBeVisible();
-    await expect(voidMenssage).toContainText('Epic sadface: Username is required');
+    await expect(emptyFieldsError).toBeVisible();
+    await expect(emptyFieldsError).toContainText('Epic sadface: Username is required');
 
   });
 });

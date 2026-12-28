@@ -43,7 +43,7 @@ Durante os testes exploratórios manuais, foi identificado um comportamento ines
 
 | ID | Descrição | Status |
 |---|---|---|
-| BUG-001 | Itens do carrinho aparentemente persistem entre diferentes sessões de usuários. | Em investigação |
+| BUG-001 | Itens do carrinho aparentemente persistem entre diferentes sessões de usuários. | Confirmado |
 
 Os detalhes do defeito, incluindo passos para reprodução, resultado esperado, resultado obtido e evidências, estão documentados na pasta `bug-reports/`.
 
