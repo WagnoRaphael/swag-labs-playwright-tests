@@ -55,8 +55,6 @@ Os detalhes do defeito, incluindo passos para reprodução, resultado esperado, 
 
 ## Estrutura do Projeto
 
-## Estrutura do Projeto
-
 ```text
 swag-labs-playwright-tests/
 ├── .github/
