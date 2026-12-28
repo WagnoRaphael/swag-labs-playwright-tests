@@ -1,5 +1,7 @@
 # Swag Labs – Projeto de Automação de Testes
 
+![Playwright Tests](https://github.com/WagnoRaphael/swag-labs-playwright-tests/actions/workflows/playwright.yml/badge.svg)
+
 ## Sobre o Projeto
 
 Este projeto contém testes automatizados de ponta a ponta (E2E) para a aplicação [Swag Labs](https://www.saucedemo.com/), uma plataforma demonstrativa de comércio eletrônico utilizada para práticas de testes de software.
