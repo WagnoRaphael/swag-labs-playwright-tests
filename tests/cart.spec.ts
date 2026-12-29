@@ -1,25 +1,48 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
+import { InventoryPage } from '../pages/InventoryPage';
+import { CartPage } from '../pages/CartPage';
+import { PASSWORD } from '../data/users';
 
-// Teste de itens no carrinho sendo compartilhado entre usuarios
-test('BUG-001: carrinho não deve passar para outro usuário', async ({ page }) => {
-  test.fail(); // remover quando for corrigido
+test.describe('Carrinho', () => {
+  let loginPage: LoginPage;
+  let inventoryPage: InventoryPage;
+  let cartPage: CartPage;
 
-  const login = async (user: string) => {
-    await page.locator('[data-test="username"]').fill(user);
-    await page.locator('[data-test="password"]').fill('secret_sauce');
-    await page.locator('[data-test="login-button"]').click();
-    await expect(page).toHaveURL(/inventory\.html/);
-  };
+  test.beforeEach(async ({ page }) => {
+    loginPage = new LoginPage(page);
+    inventoryPage = new InventoryPage(page);
+    cartPage = new CartPage(page);
+    await loginPage.goto();
+    await loginPage.login('standard_user', PASSWORD);
+  });
 
-  await page.goto('/');
-  await login('standard_user');
-  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
-  await page.locator('#react-burger-menu-btn').click();
-  await page.locator('[data-test="logout-sidebar-link"]').click();
+  test('deve adicionar um produto ao carrinho', async () => {
+    await inventoryPage.addToCart('sauce-labs-backpack');
+    await expect(inventoryPage.cartBadge).toHaveText('1');
 
-  await login('problem_user');
-  await page.locator('[data-test="shopping-cart-link"]').click();
-  await expect(page).toHaveURL(/cart\.html/);
-  //O ERRO DEVE ACONTECER AQUI SE O CARRINHO DO NOVO USUARIO ESTIVER COM ITENS E NAO VAZIO
-  await expect(page.locator('[data-test="inventory-item"]')).toHaveCount(0);
+    await inventoryPage.openCart();
+    await expect(cartPage.items).toHaveCount(1);
+    await expect(cartPage.items).toContainText('Sauce Labs Backpack');
+  });
+
+  test('deve remover um produto do carrinho', async () => {
+    await inventoryPage.addToCart('sauce-labs-backpack');
+    await inventoryPage.removeFromCart('sauce-labs-backpack');
+    await expect(inventoryPage.cartBadge).toBeHidden();
+
+    await inventoryPage.openCart();
+    await expect(cartPage.items).toHaveCount(0);
+  });
+
+  test('BUG-001: carrinho não deve passar para outro usuário', async () => {
+    test.fail(); // bug conhecido: remover quando for corrigido
+
+    await inventoryPage.addToCart('sauce-labs-backpack');
+    await inventoryPage.logout();
+
+    await loginPage.login('problem_user', PASSWORD);
+    await inventoryPage.openCart();
+    await expect(cartPage.items).toHaveCount(0);
+  });
 });

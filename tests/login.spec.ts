@@ -1,62 +1,34 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
+import { PASSWORD, VALID_USERS } from '../data/users';
 
-test.describe('Testes de Login - Swag Labs', () => {
+test.describe('Login', () => {
+  let loginPage: LoginPage;
+
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    loginPage = new LoginPage(page);
+    await loginPage.goto();
   });
-  const users: string[] = [
-    "standard_user",
-    "problem_user",
-    "performance_glitch_user",
-    "error_user",
-  ];
 
-  const sharedPassword: string = "secret_sauce";
-
-  // 1. Successful login with multiple valid users(Login com sucesso em multiplos usuarios)
-  for (const username of users) {
-    test(`Deve realizar login com sucesso usando o usuário: ${username}`, async ({ page }) => {
-
-      await page.locator('[data-test="username"]').fill(username);
-      await page.locator('[data-test="password"]').fill(sharedPassword);
-      await page.locator('[data-test="login-button"]').click();
-
+  for (const username of VALID_USERS) {
+    test(`deve fazer login com o usuário ${username}`, async ({ page }) => {
+      await loginPage.login(username, PASSWORD);
       await expect(page).toHaveURL(/inventory\.html/);
     });
   }
 
-  // 2. Error message validation with incorrect password(validaçao de mensagem de erro  com senha incorreta)
-  test('Deve exibir mensagem de erro ao inserir senha incorreta', async ({ page }) => {
-
-    await page.locator('[data-test="username"]').fill('standard_user');
-    await page.locator('[data-test="password"]').fill('senha_errada');
-    await page.locator('[data-test="login-button"]').click();
-
-    const errorMessage = page.locator('[data-test="error"]');
-    await expect(errorMessage).toBeVisible();
-    await expect(errorMessage).toContainText('Username and password do not match any user in this service');
+  test('deve mostrar erro com senha incorreta', async () => {
+    await loginPage.login('standard_user', 'senha_errada');
+    await expect(loginPage.errorMessage).toContainText('Username and password do not match');
   });
 
-  // 3. Locked user validation(Validaçao de bloqueio de usuários)
-  test('Deve exibir mensagem de bloqueio para usuário bloqueado', async ({ page }) => {
-
-    await page.locator('[data-test="username"]').fill('locked_out_user');
-    await page.locator('[data-test="password"]').fill(sharedPassword);
-    await page.locator('[data-test="login-button"]').click();
-
-    const blockMessage = page.locator('[data-test="error"]');
-    await expect(blockMessage).toBeVisible();
-    await expect(blockMessage).toContainText('Epic sadface: Sorry, this user has been locked out.');
+  test('deve bloquear o usuário locked_out_user', async () => {
+    await loginPage.login('locked_out_user', PASSWORD);
+    await expect(loginPage.errorMessage).toContainText('this user has been locked out');
   });
 
-  // 4. Empty fields validation(validaçao de tentativa de login com campos obrigatorios vazios)
-  test('Deve exibir mensagens de erros ao tentar login com os campos vazios', async ({ page }) => {
-
-    await page.locator('[data-test="login-button"]').click();
-    const emptyFieldsError = page.locator('[data-test="error"]');
-
-    await expect(emptyFieldsError).toBeVisible();
-    await expect(emptyFieldsError).toContainText('Epic sadface: Username is required');
-
+  test('deve exigir o usuário quando os campos estão vazios', async () => {
+    await loginPage.loginButton.click();
+    await expect(loginPage.errorMessage).toContainText('Username is required');
   });
 });
