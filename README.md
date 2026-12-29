@@ -6,7 +6,7 @@
 
 Este projeto contém testes automatizados de ponta a ponta (E2E) para a aplicação [Swag Labs](https://www.saucedemo.com/), uma plataforma demonstrativa de comércio eletrônico utilizada para práticas de testes de software.
 
-O objetivo é validar diferentes cenários de autenticação e de carrinho de compras por meio de testes automatizados e testes manuais, identificando comportamentos inesperados e documentando possíveis defeitos.
+O objetivo é validar diferentes cenários de autenticação, lista de produtos, carrinho e checkout por meio de testes automatizados e testes manuais, identificando comportamentos inesperados e documentando possíveis defeitos.
 
 Este projeto faz parte da minha jornada de desenvolvimento profissional em Quality Assurance (QA) e Automação de Testes.
 
@@ -31,11 +31,18 @@ Este projeto faz parte da minha jornada de desenvolvimento profissional em Quali
 | TC-006 | Login com usuário bloqueado | Exibição de mensagem de bloqueio |
 | TC-007 | Login com campos vazios | Exibição de mensagem solicitando o preenchimento do usuário |
 
-### Testes de Carrinho
+### Testes de Carrinho, Checkout e Produtos
 
 | ID | Cenário de Teste | Resultado Esperado |
 |---|---|---|
 | TC-008 | Trocar de usuário com item no carrinho ([BUG-001](bug-reports/BUG-001.md)) | Carrinho do segundo usuário vazio (falha conhecida) |
+| TC-009 | Adicionar produto | Produto aparece no carrinho |
+| TC-010 | Remover produto | Carrinho vazio |
+| TC-011 | Concluir compra | Mensagem de pedido realizado |
+| TC-012 a 014 | Checkout sem nome, sobrenome ou CEP | Mensagem de campo obrigatório |
+| TC-015 e 016 | Ordenar por nome (A-Z e Z-A) | Lista ordenada |
+| TC-017 e 018 | Ordenar por preço (menor e maior) | Lista ordenada |
+| TC-019 | Acessar produtos após logout | Acesso negado |
 
 ## Conceitos de Testes Aplicados
 
@@ -43,6 +50,7 @@ Este projeto faz parte da minha jornada de desenvolvimento profissional em Quali
 - **Teste Negativo:** Validação de comportamentos com senha incorreta e campos vazios.
 - **Teste de Controle de Acesso:** Verificação do comportamento de usuários bloqueados.
 - **Teste Orientado a Dados:** Execução de múltiplos cenários utilizando estruturas de repetição (`for...of`).
+- **Page Object Model:** Seletores e ações de cada página ficam em classes na pasta `pages/`.
 - **Asserções:** Verificação de URLs, elementos da página e mensagens de erro.
 
 ## Testes Manuais e Relatórios de Defeitos
@@ -66,8 +74,17 @@ swag-labs-playwright-tests/
 │   ├── Report-Bugs-IMG/
 │   ├── Report-Context/
 │   └── BUG-001.md
+├── data/
+│   └── users.ts
+├── pages/
+│   ├── CartPage.ts
+│   ├── CheckoutPage.ts
+│   ├── InventoryPage.ts
+│   └── LoginPage.ts
 ├── tests/
 │   ├── cart.spec.ts
+│   ├── checkout.spec.ts
+│   ├── inventory.spec.ts
 │   └── login.spec.ts
 ├── .gitignore
 ├── package.json
@@ -118,9 +135,7 @@ npx playwright show-report
 
 ## Melhorias Futuras
 
-- Aplicar o padrão Page Object Model.
-- Automatizar o fluxo completo de compra.
-- Ampliar os testes do carrinho (adicionar e remover produtos).
+- Executar os testes também no Firefox e no WebKit.
 - Desenvolver cenários de testes de API.
 - Expandir a integração com GitHub Actions (CI/CD).
 
